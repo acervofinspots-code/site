@@ -1185,3 +1185,7 @@ footer .base { margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(2
   #sobre .sobre > .polaroid { grid-column: 1; grid-row: 1 / span 7; align-self: center; width: 340px; margin: 0; text-align: center; }
   #sobre .sobre > p { margin-left: 0; margin-right: 0; }
 }
+/* formulários: respiro entre os campos e botão do topo à direita */
+.parte > .duas + .campo, .parte > .campo + .campo { margin-top: 22px; }
+.campo > .upload + .aceite { margin-top: 14px; }
+.header-inner > .logo + .btn-header { margin-left: auto; }
