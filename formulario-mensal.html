@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261221q">
+<link rel="stylesheet" href="assets/css/site.css?v=20261222b">
 <style>
   .envio-aviso { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: rgba(5,13,34,0.55); backdrop-filter: blur(3px); opacity: 0; pointer-events: none; transition: opacity .25s; }
   .envio-aviso.ativo { opacity: 1; pointer-events: auto; }
@@ -46,7 +46,7 @@
       <span class="fita"></span>
       <b>Tenha à mão:</b>
       <ul>
-        <li>os relatórios de vendas de cada canal do mês, do jeito que a plataforma exporta (<a href="guia-exportar.html" target="_blank" rel="noopener">veja como</a>);</li>
+        <li>os relatórios de vendas de cada canal do mês, do jeito que a plataforma exporta (<a href="guia-exportar.html?de=mensal" target="_blank" rel="noopener">veja como</a>);</li>
         <li>a tabela de custos atualizada (ou as notas de compra do mês);</li>
         <li>os gastos da loja no mês (salário do dono, aluguel, sistemas, embalagem);</li>
         <li>nos pacotes Essencial e Completo, os extratos do banco e das carteiras do mês;</li>
@@ -153,14 +153,14 @@
       <div class="campo">
         <span class="rotulo">Relatório de vendas de cada canal, do mês <i>*</i></span>
         <span class="ajuda">Do jeito que a plataforma exporta (CSV ou Excel). Pode mandar mais de um arquivo.</span>
-        <a class="como-exportar" href="guia-exportar.html" target="_blank" rel="noopener">Como exportar os relatórios? Veja o passo a passo →</a>
+        <a class="como-exportar" href="guia-exportar.html?de=mensal" target="_blank" rel="noopener">Como exportar os relatórios? Veja o passo a passo →</a>
         <label class="upload"><input type="file" name="Vendas" id="f-vendas" multiple accept=".csv,.xlsx,.xls,.ods" required><span class="up-txt">Escolher arquivos</span></label>
       </div>
       <div class="campo">
         <span class="rotulo">Quanto você paga na mercadoria <i>*</i></span>
         <span class="ajuda">Mande a tabela atualizada todo mês, mesmo que nada tenha mudado: é ela que diz o lucro de cada produto.</span>
         <span class="ajuda">Mande o que tiver, do jeito que estiver: a sua tabela de custos, a exportação do seu sistema (Bling, Tiny e parecidos), a tabela de preços do fornecedor ou os XML das notas fiscais de compra dos últimos 6 meses (o contador costuma ter). Pode ser mais de um arquivo, e .zip também.</span>
-        <a class="como-exportar" href="guia-exportar.html#custos" target="_blank" rel="noopener">Onde conseguir esses dados? →</a>
+        <a class="como-exportar" href="guia-exportar.html?de=mensal#custos" target="_blank" rel="noopener">Onde conseguir esses dados? →</a>
         <label class="upload"><input type="file" name="Custos" id="f-custos" multiple accept=".xlsx,.xls,.ods,.csv,.xml,.zip,.pdf"><span class="up-txt">Escolher arquivos</span></label>
         <label class="aceite claro"><input type="checkbox" id="c-sem-custos"><span>Não tenho nenhum registro de custo</span></label>
       </div>
@@ -177,23 +177,26 @@
 
     <!-- PARTE 5 -->
     <fieldset class="parte">
-      <legend><span class="n">5</span>O mês e o plano</legend>
+      <legend><span class="n">5</span>O mês, o plano e a sua pergunta</legend>
       <label class="campo"><span class="rotulo">Aconteceu algo diferente no mês?</span>
         <span class="ajuda">Promoção, falta de estoque, mudança de preço, conta suspensa, troca de fornecedor.</span>
         <textarea name="O que aconteceu no mês" rows="3"></textarea></label>
       <label class="campo"><span class="rotulo">Como foi o plano do mês passado?</span>
         <span class="ajuda">Para cada ação combinada: foi feita, feita em parte ou não deu? Se quiser, conte o porquê.</span>
         <textarea name="Como foi o plano do mês passado" rows="4"></textarea></label>
+      <label class="campo"><span class="rotulo">Sua pergunta do mês: o que você quer descobrir sobre a loja? (opcional)</span>
+        <span class="ajuda">Você tem direito a uma pergunta da sua escolha por mês. Ela entra no relatório, respondida com os números da sua loja.</span>
+        <textarea name="Sua pergunta do mês" rows="3"></textarea></label>
     </fieldset>
 
     <!-- PARTE 6: Essencial e Completo -->
     <fieldset class="parte parte-completo some" id="parte-completo">
       <legend><span class="n">6</span>Só para os pacotes Essencial e Completo</legend>
-      <p class="intro-parte">Estes dados são para a análise do fluxo de caixa, que responde as 3 perguntas sobre o dinheiro em conta.</p>
+      <p class="intro-parte">Estes dados são para a análise do fluxo de caixa, que responde às 3 perguntas sobre o dinheiro em conta.</p>
       <div class="campo">
         <span class="rotulo">Extratos do banco e das carteiras, do mês <i>*</i></span>
         <span class="ajuda">De todas as contas por onde passa o dinheiro da loja, como banco e Mercado Pago. OFX, CSV ou Excel.</span>
-        <a class="como-exportar" href="guia-exportar.html#extratos" target="_blank" rel="noopener">Como baixar os extratos? →</a>
+        <a class="como-exportar" href="guia-exportar.html?de=mensal#extratos" target="_blank" rel="noopener">Como baixar os extratos? →</a>
         <label class="upload"><input type="file" name="Extratos" id="f-extratos" multiple accept=".ofx,.csv,.xlsx,.xls,.ods"><span class="up-txt">Escolher arquivos</span></label>
       </div>
       <label class="campo"><span class="rotulo">Quais contas você mandou? <i>*</i></span><input type="text" name="Contas analisadas" id="c-contas" placeholder="Ex.: Banco Inter e Mercado Pago"></label>
@@ -309,8 +312,10 @@
   function regime() { var v = $("c-regime").value; mostra($("b-aliquota"), v === "Simples Nacional" || v === "Lucro Presumido" || v === "Lucro Real"); mostra($("b-das"), v === "MEI"); }
   $("c-regime").addEventListener("change", regime); regime();
   // anúncios
-  f.querySelectorAll("input[name='Investe em anúncios']").forEach(function (r) { r.addEventListener("change", function () { mostra($("b-anuncios"), r.value === "Sim" && r.checked); }); });
-  mostra($("b-anuncios"), false);
+  // o relatório de anúncios só é pedido no pacote Completo
+  function anuncios() { mostra($("b-anuncios"), !!f.querySelector("input[name='Pacote'][value='Completo']:checked") && !!f.querySelector("input[name='Investe em anúncios'][value='Sim']:checked")); }
+  f.querySelectorAll("input[name='Investe em anúncios'], input[name='Pacote']").forEach(function (r) { r.addEventListener("change", anuncios); });
+  anuncios();
   // canais + repasses
   function canais() {
     var lista = [];
@@ -387,7 +392,7 @@
       document.querySelectorAll(".linha-compras input").forEach(function (i) { if (i.value.trim()) temCompra = true; });
       if (!temCompra) falta.push("quanto você gastou com mercadoria no mês (parte 3)");
     } else if (!$("f-custos").files.length) falta.push("o que você tiver com o custo dos produtos (ou marque que não tem)");
-    if (anun && anun.value === "Sim" && !$("f-anuncios").files.length) falta.push("os relatórios de anúncios");
+    if (pac && pac.value === "Completo" && anun && anun.value === "Sim" && !$("f-anuncios").files.length) falta.push("os relatórios de anúncios");
     if (pac && pac.value !== "Básico") {
       if (!$("f-extratos").files.length) falta.push("os extratos");
       if (!$("c-contas").value.trim()) falta.push("quais contas você mandou");
