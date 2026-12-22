@@ -20,9 +20,10 @@
   .envio-cartao p { margin-top: 10px; font-size: 15px; line-height: 1.5; }
   .envio-icone { width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; }
   .envio-roda { width: 56px; height: 56px; border-radius: 50%; border: 5px solid rgba(5,13,34,0.15); border-top-color: var(--laranja); animation: envio-gira .9s linear infinite; }
-  .envio-ok { background: #17804A; color: #fff; font-size: 34px; font-weight: 800; animation: envio-pula .45s ease-out; }
+  .envio-ok { width: 92px; height: 92px; transform: rotate(-9deg); opacity: .92; animation: envio-carimba .35s ease-out; }
+  .envio-ok svg { display: block; width: 100%; height: 100%; }
   @keyframes envio-gira { to { transform: rotate(360deg); } }
-  @keyframes envio-pula { 0% { transform: scale(.4); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+  @keyframes envio-carimba { 0% { transform: rotate(-9deg) scale(1.7); opacity: 0; } 70% { transform: rotate(-9deg) scale(.95); opacity: 1; } 100% { transform: rotate(-9deg) scale(1); opacity: .92; } }
   button.enviando { background: var(--marinho) !important; color: #fff !important; cursor: wait; }
   button.enviado { background: #17804A !important; color: #fff !important; }
 </style>
@@ -424,7 +425,7 @@
       el.className = "envio-aviso";
       el.setAttribute("role", "status");
       el.setAttribute("aria-live", "polite");
-      el.innerHTML = '<div class="envio-cartao gelo"><span class="fita"></span><div class="envio-icone" id="envio-icone"></div><h2 id="envio-titulo"></h2><p id="envio-texto"></p></div>';
+      el.innerHTML = '<div class="envio-cartao"><span class="fita washi-g"></span><div class="envio-icone" id="envio-icone"></div><h2 id="envio-titulo"></h2><p id="envio-texto"></p></div>';
       document.body.appendChild(el);
     }
     if (estado === "fechar") { el.classList.remove("ativo"); return; }
@@ -435,7 +436,7 @@
       $("envio-texto").textContent = "Isso pode levar até um minuto, por causa dos arquivos. Não feche esta página.";
     } else {
       $("envio-icone").className = "envio-icone envio-ok";
-      $("envio-icone").textContent = "✓";
+      $("envio-icone").innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="tinta-ok" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.05" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3" result="d"/><feDisplacementMap in="c" in2="d" scale="3"/></filter></defs><g filter="url(#tinta-ok)" fill="none" stroke="#17804A"><circle cx="50" cy="50" r="44" stroke-width="4.5"/><circle cx="50" cy="50" r="36.5" stroke-width="1.8"/><path d="M32 52 L45 65 L69 37" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
       $("envio-titulo").textContent = "Enviado com sucesso! 🎉";
       $("envio-texto").textContent = "Recebemos tudo. Só um instante…";
     }
