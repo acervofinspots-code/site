@@ -216,7 +216,7 @@
     </fieldset>
 
     <div class="enviar">
-      <label class="aceite"><input type="checkbox" name="Aceite da Política de privacidade" value="Sim" required><span>Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
+      <label class="aceite"><input type="checkbox" name="Aceite dos Termos de serviço e da Política de privacidade" value="Sim" required><span>Li e concordo com os <a href="termos.html" target="_blank" rel="noopener">Termos de serviço</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
       <p class="erro" id="erro" role="alert" hidden></p>
       <button class="btn btn-primario" type="submit">Enviar respostas <span aria-hidden="true">→</span></button>
     </div>
@@ -231,7 +231,7 @@
       <div><img src="assets/img/logo_negativo.webp" alt="Finspots" width="140" height="32"><p>Análise de dados para lojas online. O financeiro e as vendas da sua loja em respostas.</p><p class="mono" style="color: #A9BAD3">Entregamos respostas, não planilhas.</p><p class="responsavel">Responsável: Alessandra Santos<br>Atendimento: <a href="https://wa.me/5562996653913" target="_blank" rel="noopener">(62) 99665-3913</a></p>
       </div>
       <div><h4>Serviços</h4><ul><li><a href="index.html#como-funciona">Como funciona</a></li><li><a href="index.html#pacotes">Pacotes</a></li><li><a href="index.html#exemplo">Exemplo</a></li><li><a href="mensal.html">Mensal</a></li><li><a href="analises.html">Análises</a></li></ul></div>
-      <div><h4>Finspots</h4><ul><li><a href="index.html#sobre">Sobre</a></li><li><a href="https://wa.me/5562996653913" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="privacidade.html">Política de privacidade</a></li></ul></div>
+      <div><h4>Finspots</h4><ul><li><a href="index.html#sobre">Sobre</a></li><li><a href="https://wa.me/5562996653913" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="termos.html">Termos de serviço</a></li><li><a href="privacidade.html">Política de privacidade</a></li></ul></div>
     </div>
     <div class="base mono"><span>© 2026 Finspots</span><span>As análises não substituem serviços contábeis ou fiscais</span><span>finspots.com.br</span></div>
   </div>
@@ -398,7 +398,7 @@
       if (!$("c-contas").value.trim()) falta.push("quais contas você mandou");
       if (!$("c-pmp").value.trim()) falta.push("o prazo para pagar o fornecedor");
     }
-    if (!f.querySelector("input[name='Aceite da Política de privacidade']").checked) falta.push("o aceite da Política de privacidade");
+    if (!f.querySelector("input[name='Aceite dos Termos de serviço e da Política de privacidade']").checked) falta.push("o aceite dos Termos de serviço e da Política de privacidade");
     if (arquivos() > LIM) falta.push("arquivos com até 10 MB somados");
     if (falta.length) {
       e.preventDefault();
